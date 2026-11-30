@@ -12,6 +12,10 @@ where $C_{\beta,0}$ are the trapezoidal weights and $C_{\beta,1}$ are optimal. T
 
 [HP] A. R. Hayotov, S. Z. Polvonov, *An exponentially fitted optimal quadrature formula with first derivative in the space $W_2^{(3,2)}(0,1)$*, submitted to *Calcolo* (2026). Code: https://github.com/sarvarbek-zafar/w32-optimal-quadrature
 
+## Supplementary material
+
+`supplementary/supplementary_tables.pdf` contains Tables S1–S4 of the paper (source: `supplementary/supplementary_tables.tex`).
+
 ## Installation
 
 ```bash
