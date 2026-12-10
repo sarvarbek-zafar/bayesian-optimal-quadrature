@@ -1,4 +1,4 @@
-"""Section 9 (state-space comparison): structured algorithm vs Kalman filter."""
+"""Remark 4 (Section 8, state-space comparison): structured algorithm vs Kalman filter."""
 import json, os, time
 import numpy as np
 import lokal_yadro as ly

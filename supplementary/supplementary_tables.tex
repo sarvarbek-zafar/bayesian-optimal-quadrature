@@ -1,31 +1,38 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage{amsmath,amssymb,mathtools}
-\usepackage[margin=2.4cm]{geometry}
-\usepackage{booktabs,graphicx,adjustbox}
-\usepackage[font=small,labelfont=bf]{caption}
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
 \renewcommand{\thetable}{S\arabic{table}}
 \newcommand{\W}{W_2^{(3,2)}(0,1)}
-\newcommand{\cN}{\mathcal{N}_\sigma}
-\DeclareMathOperator{\Var}{Var}
+\newcommand{\Var}{\operatorname{Var}}
 \begin{document}
 \begin{center}
 {\large\bfseries Supplementary material}\\[4pt]
-for ``Bayesian Numerical Integration via Optimal Quadrature Formula: Error Kernels,
-Asymptotics, and Stable Computation''\\[4pt]
-A.R. Hayotov, S.S. Babayev, S.Z. Polvonov
+for ``An Exponentially Fitted Derivative Correction of the Trapezoidal Rule:\\
+Exact Error Kernel and Norm, Asymptotics, and a Gaussian-Process Interpretation''\\[6pt]
+A.R.~Hayotov, S.S.~Babaev, S.Z.~Polvonov
 \end{center}
-\noindent Tables S1--S4 complement Sections~8.1, 8.2, 8.8 and 8.10 of the paper.
-Equation and theorem numbers refer to the paper.
 
-\begin{table}[!h]
+\sloppy
+\noindent Tables S1--S4 complement Sections~9.1, 9.2, 9.6 and 9.7 of the
+paper. Equation, theorem and section numbers refer to the paper; the notation
+($\mathring C_{\beta,1}$, $\mathring\ell$, $T_N$, $g_0$, $u_\varepsilon$,
+$m_\theta$, $\sigma_R$, $\hat s$) is the same as there. All values are
+reproduced by the scripts in
+\url{https://github.com/sarvarbek-zafar/bayesian-optimal-quadrature}
+(see the README there for the table-to-script map).
+
+\begin{table}[!htbp]
 \centering
-\caption{Passage from the proper prior $\theta\sim\mathcal N(0,\tau^2I)$ to the
-flat prior ($\sigma=1$, $N=8$): deviations of the weights of the derivatives,
-of the weight $c_T$ of $T_N(f)$, and of the posterior variance for the formal
-blocks and for the process $g_0$ of Theorem~1 of the paper(d).}\label{tab:tau}
+\caption{Section~9.1, Theorem~7(d): passage from the proper prior
+$\theta\sim\mathcal N(0,\tau^2I)$ to the flat prior ($\sigma=1$, $N=8$).
+Deviations of the weights of the derivatives, of the weight $c_T$ of $T_N(f)$
+and of the posterior variance, for the formal blocks and for the process $g_0$.
+The observed rate is $O(\tau^{-2})$, as stated in Theorem~7(d).}
 \begin{tabular}{ccccc}
 \toprule
-$\tau$ & $\max_\beta|c_\beta-\mathring C_{\beta,1}|$ & $|c_T-1|$ & $\big|\Var_\tau/\|\mathring\ell\|^2-1\big|$ (formal) & same, $g_0$ \\
+$\tau$ & $\max_\beta|c_\beta-\mathring C_{\beta,1}|$ & $|c_T-1|$ &
+$\Var_\tau/\|\mathring\ell\|^2-1$ (formal) & same, $g_0$\\
 \midrule
 $10^{1}$ & $1.9\cdot 10^{-7}$ & $5.1\cdot 10^{-9}$ & $6.1\cdot 10^{-5}$ & $2.9\cdot 10^{-5}$ \\
 $10^{2}$ & $1.9\cdot 10^{-9}$ & $5.0\cdot 10^{-11}$ & $6.0\cdot 10^{-7}$ & $2.9\cdot 10^{-7}$ \\
@@ -37,17 +44,18 @@ $10^{8}$ & $1.9\cdot 10^{-21}$ & $5.0\cdot 10^{-23}$ & $6.0\cdot 10^{-19}$ & $2.
 \end{tabular}
 \end{table}
 
-\begin{table}[!h]
+\begin{table}[!htbp]
 \centering
-\caption{$\sigma=1$: explicit formulas versus the dense kriging system. $t$ is
-the time in seconds (the first two columns in $40$-digit arithmetic);
-$\kappa_2$ is the condition number of the $(N+3)\times(N+3)$ matrix; ``error''
-is the relative deviation of the double-precision solution from the explicit
-formulas.}\label{tab:cost}
-\small
+\caption{Section~9.2, $\sigma=1$: explicit formulas versus the dense
+universal-kriging system. $t$ is the time in seconds (the first two columns in
+40-digit arithmetic); $\kappa_2$ is the condition number of the
+$(N+3)\times(N+3)$ kriging matrix; ``error'' is the relative deviation of its
+double-precision solution from the explicit formulas; $\kappa_2(M)$ is the
+condition number of the Gram matrix $M$ of Section~3, which stays below $3$.}
 \begin{tabular}{rcccccc}
 \toprule
-$N$ & $t$ explicit & $t$ dense & $t$ dense (double) & $\kappa_2$ & error (double) & $\kappa_2(M)$ \\
+$N$ & $t$ explicit & $t$ dense & $t$ dense (double) & $\kappa_2$ &
+error (double) & $\kappa_2(M)$\\
 \midrule
 16 & $7.2\cdot 10^{-4}$ & $1.3\cdot 10^{-2}$ & $2.1\cdot 10^{-4}$ & $9.5\cdot 10^{5}$ & $1.3\cdot 10^{-12}$ & $2.924$ \\
 32 & $8.7\cdot 10^{-4}$ & $9.4\cdot 10^{-2}$ & $1.9\cdot 10^{-4}$ & $1.1\cdot 10^{7}$ & $1.8\cdot 10^{-11}$ & $2.981$ \\
@@ -60,18 +68,19 @@ $N$ & $t$ explicit & $t$ dense & $t$ dense (double) & $\kappa_2$ & error (double
 \end{tabular}
 \end{table}
 
-\begin{table}[!h]
+\begin{table}[!htbp]
 \centering
-\caption{Errors $|R_N|$ for the boundary-layer function $u_\varepsilon$.
-``exact'' means that the error is at the rounding level ($<10^{-25}$); ``n.c.'': the
-secant iteration for $\sigma_R$ did not pass the residual test.}\label{tab:layer}
 \small
-\begin{adjustbox}{max width=\textwidth}
+\setlength{\tabcolsep}{2.6pt}
+\caption{Section~9.6: errors $|R_N|$ for the boundary-layer function
+$u_\varepsilon$ and for $u_\varepsilon^2$. ``exact'' means that the error is at
+the rounding level ($<10^{-25}$); ``n.c.'': the secant iteration for
+$\sigma_R$ did not pass the residual test. The columns $-1/\varepsilon$, $-2/\varepsilon$ and $\sigma_R$ are the
+optimal formula with the indicated $\sigma$.}
 \begin{tabular}{llrcccccccc}
 \toprule
- & & & & & & & \multicolumn{3}{c}{Optimal formula} & \\
-\cmidrule(lr){8-10}
-$\varepsilon$ & integral & $N$ & Trapezoidal & Simpson & Gauss-2 & E--M & $\sigma=-1/\varepsilon$ & $\sigma=-2/\varepsilon$ & $\sigma=\sigma_R$ & $\sigma_R$ \\
+$\varepsilon$ & integral & $N$ & Trap. & Simpson & Gauss-2 & E--M &
+$-1/\varepsilon$ & $-2/\varepsilon$ & $\sigma_R$ & value of $\sigma_R$\\
 \midrule
 $\varepsilon=1/20$ & $\int_0^1u_\varepsilon\,dx$ & 16 & $6.3\cdot 10^{-3}$ & $5.7\cdot 10^{-4}$ & $3.8\cdot 10^{-4}$ & $1.6\cdot 10^{-4}$ & exact & $2.8\cdot 10^{-4}$ & exact & $-20.00$ \\
  &  & 64 & $4.1\cdot 10^{-4}$ & $2.6\cdot 10^{-6}$ & $1.7\cdot 10^{-6}$ & $6.6\cdot 10^{-7}$ & exact & $7.9\cdot 10^{-7}$ & exact & $-20.00$ \\
@@ -84,22 +93,20 @@ $\varepsilon=1/50$ & $\int_0^1u_\varepsilon\,dx$ & 16 & $1.4\cdot 10^{-2}$ & $4.
  &  & 64 & $5.7\cdot 10^{-5}$ & $1.7\cdot 10^{-4}$ & $1.1\cdot 10^{-4}$ & $5.7\cdot 10^{-5}$ & $4.6\cdot 10^{-5}$ & $3.1\cdot 10^{-5}$ & n.c. & n.c. \\
 \bottomrule
 \end{tabular}
-\end{adjustbox}
 \end{table}
 
-\begin{table}[!h]
+\begin{table}[!htbp]
 \centering
-\caption{The value of $N$ selected by the criterion
-$\hat s\|\mathring\ell\|<\mathrm{tol}$, the measure of uncertainty and the true
-error at the stopping point; $N_S$ is the value of $N$ needed by Simpson's
-rule.}\label{tab:adapt}
 \small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{lrccrrccr}
+\caption{Section~9.7: the value of $N$ selected by doubling until
+$\hat s\|\mathring\ell\|<\mathrm{tol}$, the indicator and the true error at the
+stopping point; $N_S$ is the value of $N$ that Simpson's rule needs for the
+same tolerance.}
+\begin{tabular}{lcccc|cccc}
 \toprule
- & \multicolumn{4}{c}{$\mathrm{tol}=10^{-6}$} & \multicolumn{4}{c}{$\mathrm{tol}=10^{-9}$} \\
-\cmidrule(lr){2-5}\cmidrule(lr){6-9}
-$\varphi(x)$ & $N$ & $\hat s\|\mathring\ell\|$ & $|R_N|$ & $N_S$ & $N$ & $\hat s\|\mathring\ell\|$ & $|R_N|$ & $N_S$ \\
+& \multicolumn{4}{c|}{$\mathrm{tol}=10^{-6}$} & \multicolumn{4}{c}{$\mathrm{tol}=10^{-9}$}\\
+$\varphi(x)$ & $N$ & $\hat s\|\mathring\ell\|$ & $|R_N|$ & $N_S$ &
+$N$ & $\hat s\|\mathring\ell\|$ & $|R_N|$ & $N_S$\\
 \midrule
 $1/(1+x)$ & 16 & $2.2\cdot 10^{-7}$ & $1.4\cdot 10^{-9}$ & 16 & 128 & $1.6\cdot 10^{-10}$ & $3.5\cdot 10^{-14}$ & 128 \\
 $\tan x$ & 16 & $9.3\cdot 10^{-7}$ & $9.2\cdot 10^{-9}$ & 32 & 128 & $6.5\cdot 10^{-10}$ & $2.0\cdot 10^{-13}$ & 256 \\
@@ -108,6 +115,5 @@ $m_\theta(x)$ & 128 & $1.2\cdot 10^{-7}$ & $5.7\cdot 10^{-13}$ & 32 & 512 & $9.4
 $e^{-4x}m_\theta(x)$ & 64 & $3.6\cdot 10^{-7}$ & $3.8\cdot 10^{-11}$ & 32 & 512 & $2.5\cdot 10^{-10}$ & $1.6\cdot 10^{-16}$ & 128 \\
 \bottomrule
 \end{tabular}
-\end{adjustbox}
 \end{table}
 \end{document}
