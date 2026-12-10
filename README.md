@@ -2,7 +2,7 @@
 
 This repository contains the code and data for the paper
 
-> A. R. Hayotov, S. S. Babaev, S. Z. Polvonov, *An Exponentially Fitted Derivative Correction of the Trapezoidal Rule: Exact Error Kernel and Norm, Asymptotics, and a Gaussian-Process Interpretation*, preprint [arXiv:2612.00947](https://arxiv.org/abs/2612.00947) (2026).
+> A. R. Hayotov, S. S. Babaev, S. Z. Polvonov, *An Exponentially Fitted Derivative Correction of the Trapezoidal Rule: Exact Error Kernel and Norm, Asymptotics, and a Gaussian-Process Interpretation*, manuscript (2026).
 
 The paper studies the optimal quadrature formula with derivatives of Hayotov and Polvonov [HP] in the space $W_2^{(3,2)}(0,1)$ with the seminorm $\|\varphi'''+\sigma\varphi''\|_{L_2}$:
 
@@ -12,7 +12,7 @@ where $C_{\beta,0}$ are the trapezoidal weights and $C_{\beta,1}$ are optimal. T
 
 An earlier version of this work had the title *Bayesian Numerical Integration via Optimal Quadrature Formula: Error Kernels, Asymptotics, and Stable Computation*; the code is the same, with the scripts for the exact norm added.
 
-[HP] A. R. Hayotov, S. Z. Polvonov, *An exponentially fitted optimal quadrature formula with first derivative in the space $W_2^{(3,2)}(0,1)$*, submitted to *Calcolo* (2026). Code: https://github.com/sarvarbek-zafar/w32-optimal-quadrature
+[HP] A. R. Hayotov, S. Z. Polvonov, *An exponentially fitted optimal quadrature formula with first derivative in the space $W_2^{(3,2)}(0,1)$*, [arXiv:2612.00947](https://arxiv.org/abs/2612.00947) [math.NA] (2026), submitted to *Calcolo*. Code: https://github.com/sarvarbek-zafar/w32-optimal-quadrature
 
 ## Supplementary material
 

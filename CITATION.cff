@@ -22,8 +22,4 @@ preferred-citation:
     - family-names: Polvonov
       given-names: Sarvarbek Z.
   year: 2026
-  identifiers:
-    - type: other
-      value: "arXiv:2612.00947"
-  url: "https://arxiv.org/abs/2612.00947"
-  notes: "Preprint"
+  notes: "Manuscript"
